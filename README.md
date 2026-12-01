@@ -40,7 +40,7 @@ npm run preview  # serve the production build locally
 ## Site URL and SEO
 
 1. Copy `.env.example` to `.env` and set `VITE_SITE_URL` (no trailing slash). It feeds the meta tags in `index.html`, the canonical/OG tags and the JSON-LD in `data.ts`.
-2. Replace `https://yourdomain.com` in `public/sitemap.xml` and `public/robots.txt`.
+2. The live URL is `https://fahdsn-portfolio.vercel.app`. It is set in `.env.production` (committed, so Vercel builds pick it up), `public/sitemap.xml` and `public/robots.txt`. If you move to a custom domain, change all three.
 
 ## Contact form
 

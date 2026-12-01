@@ -870,7 +870,7 @@ export const footer = {
 
 /* ============================== SEO ============================== */
 
-const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://yourdomain.com').replace(/\/$/, '')
+const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://fahdsn-portfolio.vercel.app').replace(/\/$/, '')
 
 export const seo: Seo = {
   siteUrl,
