@@ -262,8 +262,11 @@ export const socials: Social[] = [
   { label: 'X', href: '', icon: 'x' }, // add your X profile URL to show it
 ]
 
+/** Years of full-time experience. Change it here; the hero stat, Education counter and About lead line all use it. */
+const yearsExp: Stat = { value: 3, suffix: '+', label: 'Years Exp' }
+
 export const stats: Stat[] = [
-  { value: 3, suffix: '+', label: 'Years Exp' },
+  yearsExp,
   { value: 10, suffix: '+', label: 'Projects' },
   { value: 3, suffix: '', label: 'Companies' },
 ]
@@ -388,7 +391,9 @@ export const about: About = {
     ],
   },
   paragraphs: [
-    `Software Developer at **${profile.company}** since ${profile.since}, on contract with **Etisalat (UAE)** building payment backend services in **C#/.NET**.`,
+    // Lead line (shown larger). Years come from the "Years Exp" stat so they never drift apart.
+    `**${yearsExp.value}${yearsExp.suffix ?? ''} years** building **payment systems** for **Etisalat (UAE)**: the Etisalat Payment Gateway, AANI instant payments (ISO 20022), HSM security and SoftPOS.`,
+    `Software Developer at **${profile.company}** since ${profile.since}, building payment backend services in **C#/.NET** on contract for Etisalat.`,
     'I currently work on the **Etisalat Payment Gateway**, and before that **AANI Instant Payments**: microservices, secure APIs, HSM cryptography and ISO 20022 messaging — systems where correctness matters more than cleverness.',
     'On the side I build **front-end products**: a luxury e-commerce storefront, a video library app and **GrapheneUI**, my own CSS component library.',
   ],
@@ -626,7 +631,7 @@ export const education = {
     },
   ] satisfies Degree[],
   counters: [
-    { value: 3, suffix: '+', label: 'Years' },
+    { ...yearsExp, label: 'Years' },
     { value: 10, suffix: '+', label: 'Projects' },
     { value: 70, suffix: '+', label: 'APIs shipped' },
     { value: 3, suffix: '', label: 'Companies' },
