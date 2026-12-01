@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env.local
+
+# Local environment (copy .env.example to .env)
+.env
+
+# Claude Code local settings
+.claude/settings.local.json
