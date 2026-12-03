@@ -2,6 +2,8 @@ import type { ComponentType } from 'react'
 import {
   Bug,
   Calendar,
+  MessageSquare,
+  Users,
   Cloud,
   Code2,
   Database,
@@ -33,6 +35,8 @@ const MAP: Record<IconName, ComponentType<LucideProps>> = {
   map: MapPin,
   target: Target,
   calendar: Calendar,
+  users: Users,
+  message: MessageSquare,
 }
 
 export function Icon({ name, ...props }: { name: IconName } & LucideProps) {

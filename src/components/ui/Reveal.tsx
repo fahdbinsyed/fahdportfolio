@@ -26,7 +26,7 @@ interface RevealProps {
 }
 
 /** Fades + slides content up (y 40 → 0) when it enters the viewport. Only transform/opacity. */
-export function Reveal({ children, className, as = 'div', stagger = false, amount = 0.15, delay = 0 }: RevealProps) {
+export function Reveal({ children, className, as = 'div', stagger = false, amount = 0.05, delay = 0 }: RevealProps) {
   const Component = motion[as]
   return (
     <Component

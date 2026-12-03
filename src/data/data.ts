@@ -22,6 +22,8 @@ export type IconName =
   | 'map'
   | 'target'
   | 'calendar'
+  | 'users'
+  | 'message'
 
 export type SocialIcon = 'linkedin' | 'github' | 'x' | 'mail'
 
@@ -147,7 +149,10 @@ export interface Skill {
 export interface SkillCategory {
   title: string
   icon: IconName
+  /** Rated skills, shown as bars */
   skills: Skill[]
+  /** Unrated skills, shown as chips */
+  also?: string[]
 }
 
 export interface Degree {
@@ -198,6 +203,8 @@ export interface ContactInfo {
     submit: string
     sending: string
     successTitle: string
+    mailTitle: string
+    mailBody: string
     successBody: string
     errorTitle: string
     errors: { name: string; email: string; message: string }
@@ -299,7 +306,7 @@ export const nav = {
 export const intro = {
   kicker: 'Portfolio · 2026',
   button: 'Enter Portfolio',
-  hint: 'Click or press Enter',
+  hint: 'Tap or press Enter',
 }
 
 /* ============================== Hero ============================== */
@@ -530,6 +537,8 @@ export const experienceLabels = {
   projectsLabel: 'Projects',
   techLabel: 'Tech',
   earlierLabel: 'Joined as',
+  showAll: (n: number) => `Show ${n} more`,
+  showLess: 'Show less',
 }
 
 /* ============================== Skills ============================== */
@@ -546,6 +555,7 @@ export const skills: SkillCategory[] = [
       { name: 'OpenAPI / Swagger', value: 80 },
       { name: 'Java · Python (basic)', value: 45 },
     ],
+    also: ['.NET 8', '.NET Framework', 'ASP.NET MVC', 'Microservices', 'LINQ', 'async / await'],
   },
   {
     title: 'Frontend',
@@ -557,17 +567,19 @@ export const skills: SkillCategory[] = [
       { name: 'Tailwind CSS', value: 80 },
       { name: 'Next.js', value: 65 },
     ],
+    also: ['HTML5', 'CSS3', 'Redux Toolkit', 'Context API', 'React Router', 'Vite'],
   },
   {
     title: 'Data & Payments',
     icon: 'database',
     skills: [
-      { name: 'ISO 20022 · XML / XSD', value: 85 },
+      { name: 'ISO 20022 (PACS) · XML / XSD', value: 85 },
       { name: 'Oracle DB', value: 80 },
       { name: 'Dapper', value: 78 },
       { name: 'Entity Framework', value: 75 },
-      { name: 'HSM · PayShield', value: 75 },
+      { name: 'HSM · Thales payShield 10K', value: 75 },
     ],
+    also: ['MySQL', 'SQL', 'Payment Gateway Integration', 'Payment Processing', 'XML Serialization'],
   },
   {
     title: 'Testing & Tools',
@@ -579,8 +591,17 @@ export const skills: SkillCategory[] = [
       { name: 'RestSharp', value: 75 },
       { name: 'JIRA', value: 75 },
     ],
+    also: ['API Testing', 'Visual Studio', 'VS Code', 'IIS', 'Netlify', 'Vercel', 'Cloudinary'],
+  },
+  {
+    title: 'Architecture & Practices',
+    icon: 'network',
+    skills: [],
+    also: ['Clean Architecture', 'Object-Oriented Programming', 'Error Handling & Logging', 'Agile / Scrum'],
   },
 ]
+
+export const skillLabels = { also: 'Also work with' }
 
 export const marquee: string[] = [
   'C#',
@@ -640,9 +661,24 @@ export const education = {
 
 export const workingStyles: WorkingStyle[] = [
   {
+    icon: 'rocket',
+    title: 'Agile development',
+    description: 'Scrum sprints, stand-ups and retrospectives. Comfortable owning stories end-to-end.',
+  },
+  {
+    icon: 'users',
+    title: 'Team collaboration',
+    description: 'Cross-functional teamwork with designers, QA and product managers.',
+  },
+  {
     icon: 'cloud',
-    title: 'Remote-first & async',
-    description: 'Clear written updates, overlap-friendly hours, no hand-holding needed.',
+    title: 'Remote discipline',
+    description: 'Self-managed, with async communication and a documentation-first approach.',
+  },
+  {
+    icon: 'message',
+    title: 'Clear communication',
+    description: 'Technical writing, code reviews and stakeholder updates.',
   },
   {
     icon: 'code',
@@ -653,11 +689,6 @@ export const workingStyles: WorkingStyle[] = [
     icon: 'bug',
     title: 'Debug to root cause',
     description: 'I fix the reason, not the symptom — and leave a note so it stays fixed.',
-  },
-  {
-    icon: 'file',
-    title: 'Clear documentation',
-    description: 'APIs, decisions and runbooks written down so the next person moves fast.',
   },
 ]
 
@@ -764,7 +795,10 @@ export const contact: ContactInfo = {
     messagePlaceholder: 'Tell me about the role or project…',
     submit: 'Send message',
     sending: 'Sending…',
-    successTitle: 'Message ready!',
+    successTitle: 'Message sent!',
+    /** Shown when there is no form endpoint and the visitor's mail app opens instead */
+    mailTitle: 'Opening your mail app',
+    mailBody: `Press send there to finish. No mail app? Write to ${profile.email}.`,
     successBody: 'Thanks for reaching out — I’ll get back to you soon.',
     errorTitle: 'Something went wrong. Please email me directly.',
     errors: {
@@ -779,8 +813,8 @@ export const contact: ContactInfo = {
 /* ============================== Ask AI chat ============================== */
 
 const skillSummary = skills
-  .map((c) => `${c.title}: ${c.skills.map((s) => s.name).join(', ')}`)
-  .join(' · ')
+  .map((c) => `${c.title}: ${(c.skills.length ? c.skills.map((s) => s.name) : c.also ?? []).slice(0, 5).join(', ')}`)
+  .join('; ')
 
 const projectSummary = projects.map((p) => `${p.title} (${p.tags.slice(0, 2).join(', ')})`).join(' · ')
 
@@ -806,7 +840,7 @@ export const chatFAQ: ChatConfig = {
     {
       id: 'skills',
       keywords: ['skill', 'skills', 'stack', 'tech', 'technologies', 'know', 'language', 'languages', 'tools', 'expertise'],
-      answer: `Core: C#, ASP.NET Core and Web API on the backend, React and Next.js on the frontend, plus ISO 20022 messaging and HSM integration. Full list — ${skillSummary}.`,
+      answer: `Core: C#, ASP.NET Core and Web API on the backend, React and Next.js on the frontend, plus ISO 20022 messaging and HSM integration. Highlights — ${skillSummary}. Ask about any one, or see the Skills section for the full list.`,
     },
     {
       id: 'experience',

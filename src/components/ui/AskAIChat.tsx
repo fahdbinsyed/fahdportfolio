@@ -85,9 +85,9 @@ export default function AskAIChat({ open, onOpenChange }: Props) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="flex h-[min(560px,calc(100svh-7rem))] w-[min(380px,calc(100vw-2.5rem))] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-line-strong bg-card shadow-[0_30px_80px_-20px_rgba(0,0,0,0.5)]"
+            className="flex h-[min(560px,calc(100dvh-7rem))] [@media(max-height:480px)]:h-[calc(100dvh-2.5rem)] w-[min(380px,calc(100vw-2.5rem))] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-line-strong bg-card shadow-[0_30px_80px_-20px_rgba(0,0,0,0.5)]"
           >
-            <header className="flex items-center gap-3 border-b border-line px-5 py-4">
+            <header className="flex items-center gap-3 border-b border-line px-5 py-4 [@media(max-height:480px)]:py-2">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-grad text-white">
                 <Sparkles className="h-4 w-4" aria-hidden />
               </span>
@@ -102,7 +102,7 @@ export default function AskAIChat({ open, onOpenChange }: Props) {
                   launcherRef.current?.focus()
                 }}
                 aria-label="Close chat"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-card-hover hover:text-heading"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-muted hover:bg-card-hover hover:text-heading"
               >
                 <X className="h-4 w-4" aria-hidden />
               </button>
@@ -110,7 +110,7 @@ export default function AskAIChat({ open, onOpenChange }: Props) {
 
             <div
               ref={listRef}
-              className="flex-1 space-y-3 overflow-y-auto px-4 py-5"
+              className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-5 [@media(max-height:480px)]:py-3"
               aria-live="polite"
               aria-relevant="additions"
               data-lenis-prevent
@@ -146,13 +146,13 @@ export default function AskAIChat({ open, onOpenChange }: Props) {
             </div>
 
             {!userHasAsked && (
-              <div className="flex flex-wrap gap-2 px-4 pb-3">
+              <div className="no-scrollbar flex flex-wrap gap-2 px-4 pb-3 [@media(max-height:480px)]:flex-nowrap [@media(max-height:480px)]:overflow-x-auto">
                 {chatFAQ.suggestions.map((s) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => void ask(s)}
-                    className="rounded-full border border-line px-3 py-1.5 text-xs text-body transition-colors hover:bg-card-hover hover:text-heading"
+                    className="shrink-0 rounded-full border border-line px-3 py-2 text-xs text-body transition-colors hover:bg-card-hover hover:text-heading"
                   >
                     {s}
                   </button>
@@ -160,7 +160,7 @@ export default function AskAIChat({ open, onOpenChange }: Props) {
               </div>
             )}
 
-            <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-line p-3">
+            <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-line p-3 [@media(max-height:480px)]:p-2">
               <label htmlFor="ask-ai-input" className="sr-only">
                 {chatFAQ.placeholder}
               </label>
@@ -172,13 +172,13 @@ export default function AskAIChat({ open, onOpenChange }: Props) {
                 placeholder={chatFAQ.placeholder}
                 autoComplete="off"
                 maxLength={300}
-                className="h-11 flex-1 rounded-full border border-input bg-bg px-4 text-sm text-heading placeholder:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-11 min-w-0 flex-1 rounded-full border border-input bg-bg px-4 text-base sm:text-sm text-heading placeholder:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || typing}
                 aria-label="Send"
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-grad text-white transition-opacity disabled:opacity-50"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-grad text-white transition-opacity disabled:opacity-50"
               >
                 <Send className="h-4 w-4" aria-hidden />
               </button>
@@ -193,10 +193,13 @@ export default function AskAIChat({ open, onOpenChange }: Props) {
         onClick={() => onOpenChange(!open)}
         aria-expanded={open}
         aria-controls="ask-ai-panel"
-        className="group inline-flex h-14 items-center gap-2.5 rounded-full bg-grad pl-4 pr-5 font-medium text-white shadow-[0_16px_40px_-12px_rgba(53,98,233,0.7)] transition-transform hover:-translate-y-0.5"
+        className={cn(
+          open && '[@media(max-height:480px)]:hidden',
+          'group inline-flex h-14 w-14 items-center justify-center gap-2.5 rounded-full bg-grad sm:w-auto sm:pl-4 sm:pr-5 font-medium text-white shadow-[0_16px_40px_-12px_rgba(53,98,233,0.7)] transition-transform hover:-translate-y-0.5',
+        )}
       >
         {open ? <X className="h-5 w-5" aria-hidden /> : <Sparkles className="h-5 w-5" aria-hidden />}
-        <span className="text-sm">{chatFAQ.launcherLabel}</span>
+        <span className="sr-only text-sm sm:not-sr-only">{chatFAQ.launcherLabel}</span>
       </button>
     </div>
   )

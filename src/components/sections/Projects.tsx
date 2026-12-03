@@ -34,8 +34,8 @@ function ProjectMock({ project }: { project: Project }) {
               <span key={i} className="block h-2 rounded-full bg-white/10" style={{ width: `${wv}%` }} />
             ))}
           </div>
-          <div>
-            <p className="font-display text-[clamp(1.1rem,2.1vw,1.9rem)] font-extrabold leading-none text-white">
+          <div className="min-w-0">
+            <p className="font-display text-[clamp(0.8rem,4vw,1.1rem)] lg:text-[clamp(1rem,1.65vw,1.5rem)] font-extrabold leading-none text-white">
               {project.mockLabel ?? project.subtitle ?? project.title}
             </p>
             <div className="mt-4 grid grid-cols-3 gap-2">
@@ -63,7 +63,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const hasLinks = Boolean(project.liveUrl || project.sourceUrl)
   return (
     <article
-      className="glow-card group flex h-full w-full flex-col lg:h-[min(440px,calc(100vh-300px))] lg:min-h-[360px] lg:flex-row"
+      className="glow-card group flex h-full w-full flex-col lg:min-h-[360px] pin:h-[min(440px,calc(100vh-300px))] lg:flex-row"
       aria-labelledby={`project-${project.slug}`}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect()
@@ -103,12 +103,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </span>
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col p-6 md:p-8">
+      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6 md:p-8">
         <p className="mono-label text-[0.65rem]">{project.category}</p>
         <h3 id={`project-${project.slug}`} className="mt-3 text-2xl font-bold md:text-3xl">
           {project.title}
           {project.subtitle && (
-            <span className="ms-3 font-sans text-xl font-medium text-muted">
+            <span className="mt-1 block font-sans text-xl font-medium text-muted">
               {project.subtitle}
             </span>
           )}
@@ -127,7 +127,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-grad px-4 py-2 text-sm font-medium text-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-grad min-h-11 px-4 py-2 text-sm font-medium text-white"
             >
               {projectLabels.live}
               <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -138,7 +138,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               href={project.sourceUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-heading hover:bg-card-hover"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line-strong min-h-11 px-4 py-2 text-sm font-medium text-heading hover:bg-card-hover"
             >
               <BrandIcon name="github" className="h-4 w-4" />
               {projectLabels.source}
@@ -157,8 +157,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 /**
- * Desktop (≥1024px, motion allowed): section pins and cards scroll horizontally (GSAP ScrollTrigger).
- * Mobile / reduced motion: swipeable snap carousel.
+ * Desktop (≥1024×680px, motion allowed): section pins and cards scroll horizontally (GSAP ScrollTrigger).
+ * Mobile, short screens / reduced motion: swipeable snap carousel.
  */
 export default function Projects() {
   const s = sections.projects
@@ -172,7 +172,7 @@ export default function Projects() {
     if (!section || !track) return
 
     const mm = gsap.matchMedia()
-    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+    mm.add('(min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)', () => {
       const distance = () => Math.max(0, track.scrollWidth - track.clientWidth)
       const tween = gsap.to(track, {
         x: () => -distance(),
@@ -225,7 +225,7 @@ export default function Projects() {
       ref={sectionRef}
       id={s.id}
       aria-labelledby="projects-title"
-      className="relative flex flex-col justify-center overflow-hidden py-24 lg:h-screen lg:py-10"
+      className="relative flex flex-col justify-center overflow-hidden py-16 md:py-24 pin:h-screen pin:py-10"
     >
       <div className="container">
         <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -241,14 +241,14 @@ export default function Projects() {
         ref={trackRef}
         aria-label={projectLabels.carouselLabel}
         onFocusCapture={onFocusCapture}
-        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:px-6 lg:mt-12 lg:snap-none lg:gap-6 lg:overflow-visible lg:px-10 lg:pb-0 xl:px-[max(2.5rem,calc((100vw-var(--nav-width)-1280px)/2+2.5rem))]"
+        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 scroll-px-5 sm:scroll-px-6 sm:px-6 lg:scroll-px-10 lg:gap-6 lg:px-10 pin:mt-12 pin:snap-none pin:overflow-visible pin:pb-0 xl:px-[max(2.5rem,calc((100vw-var(--nav-width)-1280px)/2+2.5rem))]"
         data-print-keep
       >
         {projects.map((p, i) => (
           <li
             key={p.slug}
             data-card
-            className="w-[86vw] shrink-0 snap-start sm:w-[62vw] lg:w-[min(74vw,920px)]"
+            className="w-[86vw] shrink-0 snap-start sm:w-[70vw] md:w-[62vw] lg:w-[min(74vw,920px)]"
           >
             <ProjectCard project={p} index={i} />
           </li>

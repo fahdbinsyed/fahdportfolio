@@ -106,7 +106,7 @@ export function About() {
           <GradientHeading id="about-title" parts={s.heading} className="mt-6 max-w-4xl" />
         </Reveal>
 
-        <div className="mt-16 grid items-start gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <div className="mt-10 grid md:mt-16 items-start gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <Reveal className="lg:sticky lg:top-24">
             <CodeCard />
           </Reveal>

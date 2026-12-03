@@ -12,8 +12,8 @@ export function Footer({ onOpenChat }: { onOpenChat: () => void }) {
   }
 
   return (
-    <footer className="relative border-t border-line pt-16">
-      <Marquee items={marquee} duration={55} className="mb-16" />
+    <footer className="relative border-t border-line pt-12">
+      <Marquee items={marquee} duration={55} className="mb-12" />
 
       <div className="container grid gap-12 pb-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
@@ -33,17 +33,17 @@ export function Footer({ onOpenChat }: { onOpenChat: () => void }) {
 
         <nav aria-label={footer.quickLinksTitle}>
           <h2 className="mono-label mb-4 font-mono text-xs tracking-[0.18em]">{footer.quickLinksTitle}</h2>
-          <ul className="space-y-2.5 text-sm">
+          <ul className="text-sm">
             {footer.quickLinks.map((l) => (
               <li key={l.label}>
                 {l.href === '#ask-ai' ? (
-                  <button type="button" onClick={onOpenChat} className="text-body hover:text-heading">
+                  <button type="button" onClick={onOpenChat} className="inline-flex min-h-10 items-center text-body hover:text-heading">
                     {l.label}
                   </button>
                 ) : (
                   <a
                     href={l.href}
-                    className="text-body hover:text-heading"
+                    className="inline-flex min-h-10 items-center text-body hover:text-heading"
                     {...(l.href.endsWith('.pdf') ? { target: '_blank', rel: 'noreferrer' } : {})}
                   >
                     {l.label}
@@ -56,17 +56,17 @@ export function Footer({ onOpenChat }: { onOpenChat: () => void }) {
 
         <nav aria-label={footer.sitemapTitle}>
           <h2 className="mono-label mb-4 font-mono text-xs tracking-[0.18em]">{footer.sitemapTitle}</h2>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+          <ul className="grid grid-cols-2 gap-x-4 text-sm">
             {nav.items.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} onClick={(e) => go(e, item.id)} className="text-body hover:text-heading">
+                <a href={`#${item.id}`} onClick={(e) => go(e, item.id)} className="inline-flex min-h-10 items-center text-body hover:text-heading">
                   {item.label}
                 </a>
               </li>
             ))}
             {nav.blogUrl && (
               <li>
-                <a href={nav.blogUrl} className="text-body hover:text-heading">
+                <a href={nav.blogUrl} className="inline-flex min-h-10 items-center text-body hover:text-heading">
                   {nav.blogLabel}
                 </a>
               </li>
@@ -110,7 +110,7 @@ export function Footer({ onOpenChat }: { onOpenChat: () => void }) {
         <a
           href="#home"
           onClick={(e) => go(e, 'home')}
-          className="no-print inline-flex items-center gap-2 text-body hover:text-heading"
+          className="no-print inline-flex min-h-10 items-center gap-2 text-body hover:text-heading"
         >
           {footer.backToTop}
           <ArrowUp className="h-4 w-4" aria-hidden />

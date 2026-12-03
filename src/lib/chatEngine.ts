@@ -50,8 +50,14 @@ function answerSpecificSkill(text: string): ChatReply | null {
         const level = sk.value >= 85 ? 'expert-level' : sk.value >= 75 ? 'strong' : sk.value >= 65 ? 'solid working' : 'working'
         return {
           intent: 'skill-detail',
-          text: `Yes — ${sk.name} is part of the ${cat.title} toolkit, at a ${level} level (${sk.value}%).`,
+          text: `Yes — ${sk.name} is part of the ${cat.title} toolkit, at ${level === 'expert-level' ? 'an expert' : `a ${level}`} level (${sk.value}%).`,
         }
+      }
+    }
+    for (const name of cat.also ?? []) {
+      const names = name.split(/[/&]/).map((n) => normalize(n))
+      if (names.some((n) => n.length > 1 && ` ${text} `.includes(` ${n} `))) {
+        return { intent: 'skill-detail', text: `Yes — ${name} is part of the ${cat.title} toolkit.` }
       }
     }
   }

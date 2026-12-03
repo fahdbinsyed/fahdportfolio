@@ -70,6 +70,9 @@ export function Contact() {
         const subject = encodeURIComponent(`Portfolio enquiry from ${values.name.trim()}`)
         const body = encodeURIComponent(`${values.message.trim()}\n\n— ${values.name.trim()} (${values.email.trim()})`)
         window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+        // Nothing is sent yet, so keep what they typed
+        toast.info(f.mailTitle, { description: f.mailBody })
+        return
       }
       toast.success(f.successTitle, { description: f.successBody })
       setValues(EMPTY)
@@ -108,7 +111,7 @@ export function Contact() {
           <p className="mt-6 text-lg text-muted">{contact.intro}</p>
         </Reveal>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="mt-10 grid md:mt-16 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           {/* Left: details */}
           <Reveal className="space-y-4">
             <div className="glow-card p-6">
@@ -116,7 +119,7 @@ export function Contact() {
               <div className="mt-2 flex items-center justify-between gap-3">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="flex min-w-0 items-center gap-3 break-all text-lg font-medium text-heading hover:underline md:text-xl"
+                  className="flex min-h-11 min-w-0 items-center gap-3 break-all text-base sm:text-lg font-medium text-heading hover:underline md:text-xl"
                 >
                   <Mail className="h-5 w-5 shrink-0 text-muted" aria-hidden />
                   {profile.email}
@@ -133,10 +136,10 @@ export function Contact() {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <div className="glow-card p-6">
                 <p className="mono-label text-[0.65rem]">{contact.phoneLabel}</p>
-                <a href={`tel:${profile.phone}`} className="mt-2 flex items-center gap-3 font-medium text-heading hover:underline">
+                <a href={`tel:${profile.phone}`} className="mt-1 flex min-h-11 items-center gap-3 font-medium text-heading hover:underline">
                   <Phone className="h-4 w-4 text-muted" aria-hidden />
                   {formatPhone(profile.phone)}
                 </a>

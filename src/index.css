@@ -150,7 +150,7 @@
 /* ============================== Components ============================== */
 @layer components {
   .section {
-    @apply relative py-24 md:py-32;
+    @apply relative py-16 md:py-24 lg:py-32;
     scroll-margin-top: 5.5rem;
   }
 

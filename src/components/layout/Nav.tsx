@@ -212,6 +212,7 @@ function MobileNav({ active }: { active: string }) {
             ref={panelRef}
             role="dialog"
             aria-modal="true"
+            data-lenis-prevent
             aria-label={nav.menuLabel}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -241,7 +242,7 @@ function MobileNav({ active }: { active: string }) {
                       <span className="font-mono text-xs text-muted">{item.index}</span>
                       <span
                         className={cn(
-                          'font-display text-4xl font-extrabold tracking-tight',
+                          'font-display text-[clamp(1.6rem,8vw,2.25rem)] font-extrabold tracking-tight',
                           active === item.id ? 'text-heading' : 'text-muted',
                         )}
                       >
@@ -254,7 +255,7 @@ function MobileNav({ active }: { active: string }) {
                   <motion.li variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0 } }}>
                     <a href={nav.blogUrl} target="_blank" rel="noreferrer" className="flex items-baseline gap-4 py-2">
                       <span className="font-mono text-xs text-muted">↗</span>
-                      <span className="font-display text-4xl font-extrabold text-muted">{nav.blogLabel}</span>
+                      <span className="font-display text-[clamp(1.6rem,8vw,2.25rem)] font-extrabold text-muted">{nav.blogLabel}</span>
                     </a>
                   </motion.li>
                 )}

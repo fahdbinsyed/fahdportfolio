@@ -69,7 +69,7 @@ export function IntroGate({ onEnter }: Props) {
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.45, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-12"
+          className="relative mt-12 [@media(max-height:480px)]:mt-5"
         >
           {/* rotating gradient ring */}
           <span
@@ -81,7 +81,7 @@ export function IntroGate({ onEnter }: Props) {
             ref={buttonRef}
             type="button"
             onClick={onEnter}
-            className="relative flex h-40 w-40 flex-col items-center justify-center rounded-full bg-[#0B0C10] font-display text-lg font-bold text-[#F5F5F7] transition-transform duration-300 hover:scale-[1.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3562E9]"
+            className="relative flex h-40 w-40 flex-col [@media(max-height:480px)]:h-28 [@media(max-height:480px)]:w-28 items-center justify-center rounded-full bg-[#0B0C10] font-display text-lg font-bold text-[#F5F5F7] transition-transform duration-300 hover:scale-[1.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3562E9]"
           >
             <span className="max-w-[7rem] leading-tight">{intro.button}</span>
           </button>
@@ -91,7 +91,7 @@ export function IntroGate({ onEnter }: Props) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.9, duration: 0.6 }}
-          className="mt-8 font-mono text-xs text-white/70"
+          className="mt-8 font-mono [@media(max-height:480px)]:mt-5 text-xs text-white/70"
         >
           {intro.hint}
         </motion.p>

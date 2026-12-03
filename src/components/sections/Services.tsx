@@ -18,17 +18,17 @@ export function Services() {
           {s.intro && <p className="max-w-md text-muted">{s.intro}</p>}
         </Reveal>
 
-        <Reveal stagger as="ul" className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal stagger as="ul" className="mt-10 grid md:mt-16 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((svc) => (
             <RevealItem key={svc.index} as="li">
-              <GlowCard className="group flex h-full flex-col p-7">
+              <GlowCard className="group flex h-full flex-col p-6 sm:p-7">
                 <div className="flex items-start justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-card-hover text-heading transition-transform duration-300 group-hover:-translate-y-1">
                     <Icon name={svc.icon} className="h-5 w-5" />
                   </span>
                   <span className="font-mono text-sm text-muted">{svc.index}</span>
                 </div>
-                <h3 className="mt-10 text-2xl font-bold">{svc.title}</h3>
+                <h3 className="mt-6 text-xl sm:mt-10 sm:text-2xl font-bold">{svc.title}</h3>
                 <p className="mt-3 text-[0.95rem] text-muted">{svc.description}</p>
               </GlowCard>
             </RevealItem>

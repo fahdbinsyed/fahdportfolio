@@ -74,5 +74,8 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Must match the gsap.matchMedia query in Projects.tsx
+    ({ addVariant }) => addVariant('pin', '@media (min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)'),
+  ],
 }

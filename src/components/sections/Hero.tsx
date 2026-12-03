@@ -143,7 +143,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: EASE, delay: 0.32 }}
-            className="mt-5 max-w-[56ch] text-lg leading-relaxed text-body"
+            className="mt-5 max-w-[56ch] text-base sm:text-lg leading-relaxed text-body"
           >
             {hero.intro}
           </motion.p>
@@ -170,7 +170,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: EASE, delay: 0.5 }}
-            className="mt-12 flex flex-wrap gap-x-12 gap-y-6"
+            className="mt-10 flex flex-wrap gap-x-8 gap-y-6 sm:mt-12 sm:gap-x-12"
           >
             {stats.map((s) => (
               <Counter key={s.label} value={s.value} suffix={s.suffix} label={s.label} />

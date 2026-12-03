@@ -9,7 +9,7 @@ import * as LabelPrimitive from '@radix-ui/react-label'
 import { cn } from '@/lib/utils'
 
 const fieldBase =
-  'w-full rounded-xl border border-input bg-card px-4 text-[0.95rem] text-heading placeholder:text-subtle transition-colors duration-300 focus-visible:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[invalid=true]:border-danger disabled:cursor-not-allowed disabled:opacity-60'
+  'w-full rounded-xl border border-input bg-card px-4 text-base sm:text-[0.95rem] text-heading placeholder:text-subtle transition-colors duration-300 focus-visible:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[invalid=true]:border-danger disabled:cursor-not-allowed disabled:opacity-60'
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
   ({ className, type = 'text', ...props }, ref) => (
