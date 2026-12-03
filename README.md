@@ -27,7 +27,7 @@ npm run preview  # serve the production build locally
 | `skills` | Skill categories and % values (the bars animate to these values) |
 | `marquee` | Tech pills in the scrolling marquee |
 | `education`, `workingStyles` | Degrees, working-style cards, counters |
-| `projects` | Project cards. Add `liveUrl` / `sourceUrl` to show links; otherwise the card shows "Client project · NDA". Add `image: '/images/projects/x.webp'` to replace the generated mock screenshot |
+| `projects` | Project cards. Add `liveUrl` / `sourceUrl` to show links; otherwise the card shows "Client project · Private". Add `image: '/images/projects/x.webp'` to replace the generated mock screenshot |
 | `contact` | Contact copy, form labels, validation messages |
 | `chatFAQ` | "Ask Fahd AI" greeting, suggestion chips, keyword intents and fallback |
 | `footer`, `seo` | Footer links, copyright, meta title and description |

@@ -698,7 +698,7 @@ export const projectLabels = {
   featured: 'Featured',
   live: 'Live site',
   source: 'Source code',
-  nda: 'Client project · NDA',
+  nda: 'Client project · Private',
   carouselLabel: 'Featured projects',
 }
 
